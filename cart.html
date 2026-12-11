@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Корзина покупок TechStore">
+  <title>Корзина — TechStore</title>
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+  <header class="header">
+  <div class="container">
+    <a href="index.html" class="header__logo">TechStore</a>
+    
+    <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+      ☰
+    </button>
+    
+    <nav class="header__nav" aria-label="Главная навигация">
+      <ul class="nav__list">
+        <li class="nav__item"><a href="index.html" class="nav__link">Главная</a></li>
+        <li class="nav__item"><a href="catalog.html" class="nav__link">Каталог</a></li>
+        <li class="nav__item"> <a href="cart.html" class="nav__link nav__link--cart"> Корзина <span class="cart-counter" id="cart-counter">0</span> </a> </li>
+        <li class="nav__item"><a href="order.html" class="nav__link">Заказ</a></li>
+        <li class="nav__item"><a href="contacts.html" class="nav__link">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title" style="text-align: left; margin-bottom: var(--spacing-lg);">Корзина</h1>
+
+        <!-- Контейнер для товаров корзины -->
+        <div id="cart-items" class="cart-items">
+          <!-- Товары будут добавлены через JavaScript -->
+        </div>
+
+        <!-- Пустое состояние корзины -->
+        <div id="cart-empty" class="cart-empty" style="display: none; text-align: center; padding: var(--spacing-xl) 0;">
+          <h2 style="margin-bottom: var(--spacing-sm);">Корзина пуста</h2>
+          <p style="color: var(--color-text-light); margin-bottom: var(--spacing-md);">
+            Добавьте товары из каталога, чтобы оформить заказ.
+          </p>
+          <a href="catalog.html" class="btn btn--accent">Перейти в каталог</a>
+        </div>
+
+        <!-- Итоговая сумма -->
+        <div id="cart-summary" class="cart-summary" style="display: none; margin-top: var(--spacing-lg); padding: var(--spacing-md); background: var(--color-bg-secondary); border-radius: var(--border-radius);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-sm);">
+            <span style="font-size: var(--font-size-lg);">Итого:</span>
+            <span id="cart-total" style="font-size: var(--font-size-xl); font-weight: 700; color: var(--color-primary);">0 ₽</span>
+          </div>
+          <div style="display: flex; gap: var(--spacing-sm); flex-wrap: wrap;">
+            <a href="order.html" class="btn btn--accent" style="flex: 1; min-width: 200px;">Оформить заказ</a>
+            <button id="clear-cart-btn" type="button" class="btn" style="background: var(--color-text-light); flex: 1; min-width: 200px;">Очистить корзину</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer__copy">&copy; 2026 TechStore. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/cart-page.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

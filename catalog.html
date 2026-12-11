@@ -13,18 +13,24 @@
   <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
 
   <header class="header">
-    <div class="container">
-      <a href="index.html" class="header__logo">TechStore</a>
-      <nav class="header__nav" aria-label="Главная навигация">
-        <ul class="nav__list">
-          <li class="nav__item"><a href="index.html" class="nav__link">Главная</a></li>
-          <li class="nav__item"><a href="catalog.html" class="nav__link nav__link--active" aria-current="page">Каталог</a></li>
-          <li class="nav__item"><a href="order.html" class="nav__link">Заказ</a></li>
-          <li class="nav__item"><a href="contacts.html" class="nav__link">Контакты</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <div class="container">
+    <a href="index.html" class="header__logo">TechStore</a>
+    
+    <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+      ☰
+    </button>
+    
+    <nav class="header__nav" aria-label="Главная навигация">
+      <ul class="nav__list">
+        <li class="nav__item"><a href="index.html" class="nav__link">Главная</a></li>
+        <li class="nav__item"><a href="catalog.html" class="nav__link">Каталог</a></li>
+        <li class="nav__item"> <a href="cart.html" class="nav__link nav__link--cart"> Корзина <span class="cart-counter" id="cart-counter">0</span> </a> </li>
+        <li class="nav__item"><a href="order.html" class="nav__link">Заказ</a></li>
+        <li class="nav__item"><a href="contacts.html" class="nav__link">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
   <main id="main-content">
     <section class="section">
@@ -32,123 +38,84 @@
         <h1 class="section__title" style="text-align: left; margin-bottom: var(--spacing-lg);">Каталог электроники</h1>
         
         <div class="catalog-layout">
+          <!-- БЛОК ФИЛЬТРОВ -->
           <aside class="filters" aria-label="Фильтры каталога">
             <h2 class="filters__title">Фильтры</h2>
             <form class="filters__form" action="#" method="get">
               
+              <!-- Поиск -->
+              <div class="filters__group">
+                <label for="search-input" class="filters__group-title">Поиск</label>
+                <input 
+                  type="text" 
+                  id="search-input" 
+                  class="filters__input" 
+                  placeholder="Название товара..."
+                  autocomplete="off"
+                >
+              </div>
+
+              <!-- Категория -->
               <fieldset class="filters__group" style="border: none; padding: 0; margin: 0 0 var(--spacing-md) 0;">
-                <legend class="filters__group-title" style="font-weight: 600; margin-bottom: var(--spacing-xs);">Категория</legend>
+                <legend class="filters__group-title">Категория</legend>
                 <div class="filters__item">
-                  <input type="checkbox" id="cat-smartphones" name="category" value="smartphones" checked>
+                  <input type="radio" id="cat-all" name="category" value="all" checked>
+                  <label for="cat-all">Все категории</label>
+                </div>
+                <div class="filters__item">
+                  <input type="radio" id="cat-smartphones" name="category" value="smartphones">
                   <label for="cat-smartphones">Смартфоны</label>
                 </div>
                 <div class="filters__item">
-                  <input type="checkbox" id="cat-laptops" name="category" value="laptops">
+                  <input type="radio" id="cat-laptops" name="category" value="laptops">
                   <label for="cat-laptops">Ноутбуки</label>
                 </div>
                 <div class="filters__item">
-                  <input type="checkbox" id="cat-audio" name="category" value="audio">
+                  <input type="radio" id="cat-audio" name="category" value="audio">
                   <label for="cat-audio">Аудио</label>
                 </div>
-              </fieldset>
-
-              <fieldset class="filters__group" style="border: none; padding: 0; margin: 0 0 var(--spacing-md) 0;">
-                <legend class="filters__group-title" style="font-weight: 600; margin-bottom: var(--spacing-xs);">Бренд</legend>
                 <div class="filters__item">
-                  <input type="checkbox" id="brand-apple" name="brand" value="apple">
-                  <label for="brand-apple">Apple</label>
+                  <input type="radio" id="cat-watches" name="category" value="watches">
+                  <label for="cat-watches">Часы</label>
                 </div>
                 <div class="filters__item">
-                  <input type="checkbox" id="brand-samsung" name="brand" value="samsung">
-                  <label for="brand-samsung">Samsung</label>
-                </div>
-                <div class="filters__item">
-                  <input type="checkbox" id="brand-sony" name="brand" value="sony">
-                  <label for="brand-sony">Sony</label>
+                  <input type="radio" id="cat-tablets" name="category" value="tablets">
+                  <label for="cat-tablets">Планшеты</label>
                 </div>
               </fieldset>
 
+              <!-- Сортировка -->
               <div class="filters__group">
-                <span class="filters__group-title" style="font-weight: 600; margin-bottom: var(--spacing-xs); display: block;">Цена, ₽</span>
-                <div class="filters__price-row">
-                  <label for="price_min" class="visually-hidden" style="position: absolute; width: 1px; height: 1px; overflow: hidden;">Минимальная цена</label>
-                  <input type="number" id="price_min" class="filters__input" placeholder="От" name="price_min" min="0">
-                  
-                  <label for="price_max" class="visually-hidden">Максимальная цена</label>
-                  <input type="number" id="price_max" class="filters__input" placeholder="До" name="price_max" min="0">
-                </div>
+                <label for="sort-select" class="filters__group-title">Сортировка</label>
+                <select id="sort-select" class="filters__input">
+                  <option value="default">По умолчанию</option>
+                  <option value="price-asc">Цена: по возрастанию</option>
+                  <option value="price-desc">Цена: по убыванию</option>
+                  <option value="title-asc">Название: А–Я</option>
+                  <option value="title-desc">Название: Я–А</option>
+                </select>
               </div>
 
-              <button type="submit" class="btn filters__btn">Применить</button>
             </form>
           </aside>
 
-          <div class="products__grid">
+          <!-- СЕТКА ТОВАРОВ (контейнер, карточки генерируются через JS) -->
+          <div>
+            <!-- Счётчик товаров -->
+            <p class="products-count" id="products-count" style="margin-bottom: var(--spacing-md); color: var(--color-text-light);">
+              Найдено товаров: 0
+            </p>
             
-            <article class="product-card">
-              <span class="product-card__badge">Хит</span>
-              <img 
-                src="images/smartphone-640.webp"
-                srcset="
-                  images/smartphone-480.webp 480w,
-                  images/smartphone-640.webp 640w,
-                  images/smartphone-960.webp 960w
-                "
-                sizes="(max-width: 768px) 100vw, 33vw"
-                alt="Смартфон Pro X с AMOLED-экран" 
-                class="product-card__image"
-                width="300"
-                height="200"
-                loading="lazy"
-              >
-              <div class="product-card__content">
-                <h3 class="product-card__title">Смартфон Pro X</h3>
-                <p class="product-card__description">Флагманский смартфон с AMOLED-экраном.</p>
-                <div class="product-card__footer">
-                  <span class="product-card__price">59 990 ₽</span>
-                  <a href="product.html" class="btn">Подробнее</a>
-                </div>
-              </div>
-            </article>
+            <!-- Контейнер для карточек -->
+            <div class="products__grid" id="products-grid">
+              <!-- Карточки будут добавлены через JavaScript -->
+            </div>
 
-            <article class="product-card">
-              <span class="product-card__badge">Новинка</span>
-              <img src="images/laptop-640.webp" alt="Ноутбук Ultra 15 для работы и игр" class="product-card__image" width="300" height="200" loading="lazy">
-              <div class="product-card__content">
-                <h3 class="product-card__title">Ноутбук Ultra 15</h3>
-                <p class="product-card__description">Мощный ноутбук для работы и игр.</p>
-                <div class="product-card__footer">
-                  <span class="product-card__price">89 990 ₽</span>
-                  <a href="product.html" class="btn">Подробнее</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <img src="images/headphone-640.webp" alt="Беспроводные наушники Sound Max с шумоподавлением" class="product-card__image" width="300" height="200" loading="lazy">
-              <div class="product-card__content">
-                <h3 class="product-card__title">Наушники Sound Max</h3>
-                <p class="product-card__description">Беспроводные наушники с шумоподавлением.</p>
-                <div class="product-card__footer">
-                  <span class="product-card__price">12 490 ₽</span>
-                  <a href="product.html" class="btn">Подробнее</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card">
-              <span class="product-card__badge">-20%</span>
-              <img src="images/watch-640.webp" alt="Смарт-часы Fit Pro с GPS" class="product-card__image" width="300" height="200" loading="lazy">
-              <div class="product-card__content">
-                <h3 class="product-card__title">Смарт-часы Fit Pro</h3>
-                <p class="product-card__description">Фитнес-трекер с GPS и мониторингом.</p>
-                <div class="product-card__footer">
-                  <span class="product-card__price">15 990 ₽</span>
-                  <a href="product.html" class="btn">Подробнее</a>
-                </div>
-              </div>
-            </article>
-
+            <!-- Пустое состояние (показывается, если ничего не найдено) -->
+            <div class="empty-state" id="empty-state" style="display: none; text-align: center; padding: var(--spacing-xl) 0;">
+              <h3 style="margin-bottom: var(--spacing-sm);">Товары не найдены</h3>
+              <p style="color: var(--color-text-light);">Попробуйте изменить параметры поиска или фильтрации.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -161,6 +128,10 @@
     </div>
   </footer>
 
+  <!-- Подключаем JS в правильном порядке -->
+  <script src="js/data.js"></script>
+  <script src="js/catalog.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
 </body>
 </html>

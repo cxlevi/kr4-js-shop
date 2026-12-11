@@ -13,18 +13,24 @@
   <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
 
   <header class="header">
-    <div class="container">
-      <a href="index.html" class="header__logo">TechStore</a>
-      <nav class="header__nav" aria-label="Главная навигация">
-        <ul class="nav__list">
-          <li class="nav__item"><a href="index.html" class="nav__link nav__link--active" aria-current="page">Главная</a></li>
-          <li class="nav__item"><a href="catalog.html" class="nav__link">Каталог</a></li>
-          <li class="nav__item"><a href="order.html" class="nav__link">Заказ</a></li>
-          <li class="nav__item"><a href="contacts.html" class="nav__link">Контакты</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  <div class="container">
+    <a href="index.html" class="header__logo">TechStore</a>
+    
+    <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
+      ☰
+    </button>
+    
+    <nav class="header__nav" aria-label="Главная навигация">
+      <ul class="nav__list">
+        <li class="nav__item"><a href="index.html" class="nav__link">Главная</a></li>
+        <li class="nav__item"><a href="catalog.html" class="nav__link">Каталог</a></li>
+        <li class="nav__item"> <a href="cart.html" class="nav__link nav__link--cart"> Корзина <span class="cart-counter" id="cart-counter">0</span> </a> </li>
+        <li class="nav__item"><a href="order.html" class="nav__link">Заказ</a></li>
+        <li class="nav__item"><a href="contacts.html" class="nav__link">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
   <main id="main-content">
     <!-- HERO -->
@@ -139,6 +145,8 @@
     </div>
   </footer>
 
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
